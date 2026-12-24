@@ -1,0 +1,45 @@
+{
+  "name": "lnreader-installer",
+  "version": "0.15.0",
+  "description": "LNReader for Windows installer",
+  "author": "LNReader contributors",
+  "main": "main.js",
+  "build": {
+    "appId": "app.lnreader.installer",
+    "productName": "LNReader-Setup",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "payload.7z",
+        "to": "payload.7z"
+      },
+      {
+        "from": "7za.exe",
+        "to": "7za.exe"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "LNReader-Setup-${version}.exe"
+    },
+    "electronVersion": "35.7.5",
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}

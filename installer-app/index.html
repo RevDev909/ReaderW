@@ -1,0 +1,223 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>LNReader Setup</title>
+<style>
+  * { box-sizing: border-box; margin: 0; font-family: "Segoe UI Variable", "Segoe UI", sans-serif; user-select: none; }
+  body { overflow: hidden; color: #fff; height: 100vh; background: #0d1030; }
+  .bg {
+    position: fixed; inset: -40%;
+    background:
+      radial-gradient(60% 50% at 80% 10%, rgba(255,110,160,.55), transparent 60%),
+      radial-gradient(55% 45% at 10% 90%, rgba(70,130,255,.55), transparent 60%),
+      radial-gradient(45% 40% at 60% 60%, rgba(150,80,255,.45), transparent 60%),
+      linear-gradient(140deg, #0d1030, #30186e 45%, #6d28a0 75%, #be328c);
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(-2%, -2%) rotate(-1.5deg) scale(1); }
+    to   { transform: translate(2%, 2%) rotate(1.5deg) scale(1.08); }
+  }
+  canvas#stars { position: fixed; inset: 0; }
+  .ring { position: fixed; border: 1.5px solid rgba(255,255,255,.22); border-radius: 50%;
+    animation: float 9s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-22px) } }
+  .titlebar { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex;
+    align-items: center; padding: 0 14px; -webkit-app-region: drag; z-index: 5; }
+  .titlebar .name { font-size: 13px; opacity: .85; letter-spacing: .04em; }
+  .titlebar button { -webkit-app-region: no-drag; margin-left: auto; background: rgba(255,255,255,.12);
+    border: 0; color: #fff; width: 34px; height: 28px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .titlebar button:hover { background: rgba(255,80,90,.7); }
+  .wrap { position: relative; z-index: 2; height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 56px 60px 40px; text-align: center; }
+  .icon { width: 118px; height: 118px; border-radius: 28px; background: #fff; padding: 6px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.25);
+    animation: pop .8s cubic-bezier(.2,1.6,.4,1) both, bob 5s ease-in-out 1s infinite; }
+  @keyframes pop { from { transform: scale(.4) rotate(-10deg); opacity: 0 } to { transform: scale(1) rotate(0); opacity: 1 } }
+  @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+  h1 { font-size: 44px; font-weight: 750; margin-top: 22px; letter-spacing: -.01em;
+    animation: rise .7s .15s ease both; }
+  .tag { font-size: 17px; opacity: .88; margin-top: 6px; animation: rise .7s .25s ease both; }
+  @keyframes rise { from { transform: translateY(18px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .pills { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; justify-content: center;
+    animation: rise .7s .35s ease both; }
+  .pill { background: rgba(20,14,60,.55); border: 1px solid rgba(255,255,255,.35);
+    padding: 7px 16px; border-radius: 999px; font-size: 13.5px; backdrop-filter: blur(6px); }
+  .card { margin-top: 30px; width: 560px; max-width: 92vw; background: rgba(16,12,48,.55);
+    border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 20px 22px;
+    backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    animation: rise .7s .45s ease both; }
+  .dir-row { display: flex; gap: 10px; align-items: center; }
+  .dir { flex: 1; text-align: left; font-size: 13.5px; background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 12px; padding: 11px 14px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn { border: 0; cursor: pointer; font-weight: 650; border-radius: 999px; transition: transform .15s, filter .15s; }
+  .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: rgba(255,255,255,.14); color: #fff; padding: 11px 18px; font-size: 14px; }
+  .btn.primary { margin-top: 18px; padding: 15px 52px; font-size: 17px; color: #fff;
+    background: linear-gradient(90deg, #ff6e9a, #a855f7, #4f7cff); background-size: 200% 100%;
+    animation: slide-bg 3.5s linear infinite; box-shadow: 0 14px 36px rgba(168,85,247,.5); }
+  @keyframes slide-bg { from { background-position: 0% 0 } to { background-position: 200% 0 } }
+  .note { font-size: 12.5px; opacity: .75; margin-top: 12px; }
+  .progress-wrap { display: none; width: 560px; max-width: 92vw; margin-top: 34px; }
+  .bar { height: 14px; border-radius: 999px; background: rgba(255,255,255,.16); overflow: hidden;
+    border: 1px solid rgba(255,255,255,.25); }
+  .fill { height: 100%; width: 0%; border-radius: 999px; position: relative;
+    background: linear-gradient(90deg, #ff6e9a, #a855f7, #4f7cff); background-size: 200% 100%;
+    animation: slide-bg 2s linear infinite; transition: width .35s ease; }
+  .fill::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    animation: shimmer 1.4s linear infinite; }
+  @keyframes shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+  .pct { font-size: 40px; font-weight: 750; margin-top: 16px; font-variant-numeric: tabular-nums; }
+  .step { opacity: .85; margin-top: 4px; font-size: 15px; }
+  .done { display: none; }
+  .check { width: 96px; height: 96px; margin: 0 auto; }
+  .check circle { fill: none; stroke: #4ade80; stroke-width: 4; stroke-dasharray: 290;
+    stroke-dashoffset: 290; animation: draw .8s ease forwards; }
+  .check path { fill: none; stroke: #4ade80; stroke-width: 6; stroke-linecap: round;
+    stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60;
+    animation: draw .5s .6s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  .confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 4; border-radius: 2px;
+    animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .9 } }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="stars"></canvas>
+<div class="ring" style="width:340px;height:340px;right:-90px;top:-70px"></div>
+<div class="ring" style="width:240px;height:240px;left:-70px;bottom:-50px;animation-delay:-4s"></div>
+<div class="titlebar"><span class="name">LNReader Setup</span><button id="closeBtn">✕</button></div>
+
+<div class="wrap" id="welcome">
+  <img class="icon" src="icon.png" alt="">
+  <h1 id="title">LNReader</h1>
+  <div class="tag" id="tagline">Read beyond the last page ✨</div>
+  <div class="pills">
+    <span class="pill">389+ sources</span><span class="pill">Offline downloads</span>
+    <span class="pill">24 themes + yours</span><span class="pill">Drive backup</span>
+  </div>
+  <div class="card" id="installCard">
+    <div class="dir-row">
+      <div class="dir" id="dirLabel">…</div>
+      <button class="btn ghost" id="browseBtn">Browse…</button>
+    </div>
+    <button class="btn primary" id="installBtn">Install LNReader</button>
+    <div class="note" id="note">Installs for your user only — no admin needed. Updating keeps your library &amp; settings.</div>
+  </div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0%</div>
+    <div class="step" id="step">Preparing…</div>
+  </div>
+  <div class="done" id="doneWrap">
+    <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M32 52 L45 65 L70 38"/></svg>
+    <h1 style="font-size:34px" id="doneTitle">You are all set</h1>
+    <div class="tag" id="doneTag">Happy reading — read beyond the last page.</div>
+    <button class="btn primary" id="launchBtn">Launch LNReader</button>
+  </div>
+</div>
+
+<script>
+  // Twinkling stars
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize() {
+    canvas.width = innerWidth; canvas.height = innerHeight;
+    stars = Array.from({ length: 170 }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      r: Math.random() * 1.8 + .4, p: Math.random() * Math.PI * 2,
+      s: .008 + Math.random() * .02, vy: .05 + Math.random() * .18,
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  (function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const st of stars) {
+      st.p += st.s; st.y -= st.vy;
+      if (st.y < -4) { st.y = canvas.height + 4; st.x = Math.random() * canvas.width; }
+      ctx.globalAlpha = .35 + Math.abs(Math.sin(st.p)) * .65;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  })();
+
+  const $ = id => document.getElementById(id);
+  let installDir = '';
+  let uninstallMode = false;
+
+  installer.info().then(info => {
+    installDir = info.defaultDir;
+    uninstallMode = info.uninstallMode;
+    $('dirLabel').textContent = installDir;
+    if (uninstallMode) {
+      $('title').textContent = 'Uninstall LNReader';
+      $('tagline').textContent = 'Sorry to see you go 💜';
+      $('installBtn').textContent = 'Uninstall';
+      $('browseBtn').style.display = 'none';
+      $('note').textContent = 'Your library data folder is kept, so reinstalling brings everything back.';
+    } else {
+      $('title').textContent = 'LNReader ' + info.version;
+    }
+  });
+
+  $('closeBtn').onclick = () => installer.close();
+  $('browseBtn').onclick = async () => {
+    const dir = await installer.pickDir();
+    if (dir) { installDir = dir; $('dirLabel').textContent = dir; }
+  };
+
+  installer.onProgress(({ pct, label }) => {
+    $('fill').style.width = pct + '%';
+    $('pct').textContent = pct + '%';
+    $('step').textContent = label;
+  });
+
+  function confetti() {
+    const colors = ['#ff6e9a', '#a855f7', '#4f7cff', '#4ade80', '#fbbf24', '#fff'];
+    for (let i = 0; i < 130; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.background = colors[i % colors.length];
+      el.style.animationDuration = 2.2 + Math.random() * 2.2 + 's';
+      el.style.animationDelay = Math.random() * .7 + 's';
+      el.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }
+  }
+
+  $('installBtn').onclick = async () => {
+    $('installCard').style.display = 'none';
+    $('progressWrap').style.display = 'block';
+    try {
+      if (uninstallMode) await installer.uninstall();
+      else await installer.install(installDir);
+      $('progressWrap').style.display = 'none';
+      document.querySelector('.pills').style.display = 'none';
+      $('doneWrap').style.display = 'block';
+      if (uninstallMode) {
+        $('doneTitle').textContent = 'Uninstalled';
+        $('doneTag').textContent = 'LNReader has been removed. Your data folder was kept.';
+        $('launchBtn').textContent = 'Close';
+        $('launchBtn').onclick = () => installer.close();
+      } else {
+        confetti();
+        $('launchBtn').onclick = () => installer.launch(installDir);
+      }
+    } catch (e) {
+      $('step').textContent = 'Something went wrong: ' + e.message;
+      $('step').style.color = '#fda4af';
+    }
+  };
+</script>
+</body>
+</html>

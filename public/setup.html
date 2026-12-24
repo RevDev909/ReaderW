@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ReaderW Setup</title>
+<style>
+  /* Unslop: quiet, bookish, exact. Warm ink surfaces, one lamplight
+     accent, hairlines over shadows, one easing curve.
+     Credit: unslop by Damir Sokolovsky, CC BY 4.0. */
+  * { box-sizing: border-box; margin: 0; font-family: "Segoe UI Variable", "Segoe UI", sans-serif; user-select: none; }
+  :root {
+    --bg: #161513; --card: #1c1a18; --raised: #262421;
+    --text: #efe9de; --secondary: #aaa398; --muted: #8a847a;
+    --accent: #e0a458; --on-accent: #241a0c;
+    --hairline: rgba(239,233,222,.09);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body { overflow: hidden; color: var(--text); height: 100vh; background: var(--bg); }
+  .titlebar { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex;
+    align-items: center; padding: 0 16px; -webkit-app-region: drag; z-index: 5; }
+  .titlebar .name { font-size: 13px; color: var(--secondary); }
+  .titlebar button { -webkit-app-region: no-drag; margin-left: auto; background: transparent;
+    border: 0; color: var(--secondary); width: 34px; height: 28px; border-radius: 8px;
+    cursor: pointer; font-size: 13px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+  .titlebar button:hover { background: var(--raised); color: var(--text); }
+  .wrap { position: relative; height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 56px 60px 40px; text-align: center;
+    animation: rise 400ms var(--ease) both; }
+  @keyframes rise { from { transform: translateY(8px); opacity: 0 } to { transform: none; opacity: 1 } }
+  .icon { width: 96px; height: 96px; border-radius: 20px; background: var(--card); padding: 6px;
+    border: 1px solid var(--hairline); box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  h1 { font-size: 36px; font-weight: 500; margin-top: 24px; letter-spacing: 0; }
+  .tag { font-size: 16px; color: var(--secondary); margin-top: 8px; }
+  .facts { display: flex; gap: 8px 20px; margin-top: 24px; flex-wrap: wrap; justify-content: center;
+    font-size: 13px; color: var(--muted); }
+  .card { margin-top: 32px; width: 520px; max-width: 92vw; background: var(--card);
+    border: 1px solid var(--hairline); border-radius: 16px; padding: 20px; }
+  .dir-row { display: flex; gap: 8px; align-items: center; }
+  .dir { flex: 1; text-align: left; font-size: 13px; color: var(--secondary);
+    background: var(--raised); border: 1px solid var(--hairline); border-radius: 10px;
+    padding: 10px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn { border: 0; cursor: pointer; font-weight: 500; border-radius: 10px;
+    transition: background-color 150ms var(--ease), transform 120ms var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn.ghost { background: var(--raised); color: var(--text); padding: 10px 16px; font-size: 14px;
+    border: 1px solid var(--hairline); }
+  .btn.ghost:hover { background: #2e2a26; }
+  .btn.primary { margin-top: 16px; padding: 12px 40px; font-size: 16px;
+    color: var(--on-accent); background: var(--accent); }
+  .btn.primary:hover { background: #eab06a; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+  .progress-wrap { display: none; width: 520px; max-width: 92vw; margin-top: 32px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--raised); overflow: hidden; }
+  .fill { height: 100%; width: 0%; border-radius: 3px; background: var(--accent);
+    transition: width 300ms var(--ease); }
+  .pct { font-size: 32px; font-weight: 500; margin-top: 16px; font-variant-numeric: tabular-nums; }
+  .step { color: var(--secondary); margin-top: 4px; font-size: 14px; }
+  .done { display: none; }
+  .check { width: 72px; height: 72px; margin: 0 auto; }
+  .check circle { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 290;
+    stroke-dashoffset: 290; animation: draw 700ms var(--ease) forwards; }
+  .check path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round;
+    stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60;
+    animation: draw 450ms 500ms var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+</style>
+</head>
+<body>
+<div class="titlebar"><span class="name">ReaderW Setup</span><button id="closeBtn" aria-label="Close">&#10005;</button></div>
+
+<div class="wrap" id="welcome">
+  <img class="icon" src="icon.png" alt="">
+  <h1 id="title">ReaderW</h1>
+  <div class="tag" id="tagline">Read beyond the last page</div>
+  <div class="facts">
+    <span>389+ sources</span><span>Offline downloads</span>
+    <span>24 themes + yours</span><span>Drive backup</span>
+  </div>
+  <div class="card" id="installCard">
+    <div class="dir-row">
+      <div class="dir" id="dirLabel">…</div>
+      <button class="btn ghost" id="browseBtn">Browse…</button>
+    </div>
+    <button class="btn primary" id="installBtn">Install ReaderW</button>
+    <div class="note" id="note">Installs for your user only, no admin needed. Updating keeps your library and settings.</div>
+  </div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="pct" id="pct">0%</div>
+    <div class="step" id="step">Preparing…</div>
+  </div>
+  <div class="done" id="doneWrap">
+    <svg class="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M32 52 L45 65 L70 38"/></svg>
+    <h1 style="font-size:30px" id="doneTitle">You are all set</h1>
+    <div class="tag" id="doneTag">Happy reading. Read beyond the last page.</div>
+    <button class="btn primary" id="launchBtn">Launch ReaderW</button>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  let installDir = '';
+  let uninstallMode = false;
+
+  installer.info().then(info => {
+    installDir = info.defaultDir;
+    uninstallMode = info.uninstallMode;
+    $('dirLabel').textContent = installDir;
+    if (uninstallMode) {
+      $('title').textContent = 'Uninstall ReaderW';
+      $('tagline').textContent = 'Sorry to see you go';
+      $('installBtn').textContent = 'Uninstall';
+      $('browseBtn').style.display = 'none';
+      $('note').textContent = 'Your library data folder is kept, so reinstalling brings everything back.';
+    } else {
+      $('title').textContent = 'ReaderW ' + info.version;
+    }
+  });
+
+  $('closeBtn').onclick = () => installer.close();
+  $('browseBtn').onclick = async () => {
+    const dir = await installer.pickDir();
+    if (dir) { installDir = dir; $('dirLabel').textContent = dir; }
+  };
+
+  installer.onProgress(({ pct, label }) => {
+    $('fill').style.width = pct + '%';
+    $('pct').textContent = pct + '%';
+    $('step').textContent = label;
+  });
+
+  $('installBtn').onclick = async () => {
+    $('installCard').style.display = 'none';
+    $('progressWrap').style.display = 'block';
+    try {
+      if (uninstallMode) await installer.uninstall();
+      else await installer.install(installDir);
+      $('progressWrap').style.display = 'none';
+      document.querySelector('.facts').style.display = 'none';
+      $('doneWrap').style.display = 'block';
+      if (uninstallMode) {
+        $('doneTitle').textContent = 'Uninstalled';
+        $('doneTag').textContent = 'ReaderW has been removed. Your data folder was kept.';
+        $('launchBtn').textContent = 'Close';
+        $('launchBtn').onclick = () => installer.close();
+      } else {
+        $('launchBtn').onclick = () => installer.launch(installDir);
+      }
+    } catch (e) {
+      $('step').textContent = 'Something went wrong: ' + e.message;
+      $('step').style.color = '#e5484d';
+    }
+  };
+</script>
+</body>
+</html>
