@@ -115,6 +115,6 @@
     "dist:portable": "npm run build && electron-builder --win portable --x64 -c.win.signAndEditExecutable=false -c.artifactName=LNReader.exe",
     "dist:installer": "npm run build && electron-builder --win nsis --x64 -c.win.signAndEditExecutable=false"
   },
-  "version": "0.31.0",
+  "version": "1.0.0",
   "author": "LNReader contributors"
 }
