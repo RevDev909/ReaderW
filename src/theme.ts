@@ -1,7 +1,6 @@
 /**
  * Material 3 palettes — values copied from LNReader Android
  * src/theme/md3/*.ts (MIT), ids 100-109 in Android list order.
- * See understanding/platform/theme.md.
  */
 export interface Md3Theme {
   isDark: boolean;

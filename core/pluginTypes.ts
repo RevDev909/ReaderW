@@ -2,7 +2,6 @@
  * Plugin contract — mirrors src/plugins/types in LNReader Android.
  * Exact strings matter: NovelStatus values are stored in the DB,
  * FilterTypes wire strings are used by plugin bundles.
- * See understanding/plugins-reader/plugin-api.md.
  */
 
 export enum NovelStatus {

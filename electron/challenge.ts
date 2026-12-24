@@ -27,7 +27,6 @@ function closeHiddenWindow(win: BrowserWindow): void {
  * One shared cookie jar: Electron's default session cookies are bridged
  * into plugin fetch, so clearance earned in the visible check window
  * (and logins) apply to plugin requests — the Android invariant.
- * See understanding/plugins-reader/networking-fetch.md §4.5-4.9.
  */
 
 export function createSessionCookieJar(): CookieJar {

@@ -9,7 +9,7 @@ import {
   TrackersSection,
 } from './cloudTrackers';
 
-/** Browse / Source / Global Search / Novel screens (milestone 2). */
+/** Browse / Source / Global Search / Novel screens. */
 
 export type Toast = (msg: string) => void;
 export type OpenNovel = (pluginId: string, path: string) => void;

@@ -4,7 +4,6 @@ import { ChapterItem, Plugin, SourceNovel } from './pluginTypes';
 /**
  * Novel fetch + persistence. Identity is (pluginId, path) for novels and
  * (novelId, path) for chapters; paths are opaque and never normalized.
- * See understanding/ui/screens-novel.md and data/database-queries.md.
  */
 
 export interface ChapterRow {

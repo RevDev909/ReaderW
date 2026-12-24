@@ -6,7 +6,6 @@ import { Plugin } from './pluginTypes';
 /**
  * Reader core: chapter loading (downloaded file first, then
  * plugin.parseChapter), sanitization, progress/read/bookmark/history.
- * See understanding/plugins-reader/reader-engine.md.
  */
 
 export interface ReaderChapter {

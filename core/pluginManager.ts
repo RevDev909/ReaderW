@@ -8,7 +8,6 @@ import { initPlugin, PluginStorage, HostFetchOptions } from './pluginRuntime';
 /**
  * Plugin lifecycle — mirrors src/plugins/pluginManager.ts +
  * src/hooks/persisted/usePlugins.ts on Android.
- * See understanding/plugins-reader/plugin-lifecycle-repositories.md.
  *
  * Persisted identically: Repository table, INSTALL_PLUGINS registry,
  * AVAILABLE_PLUGINS, PLUGIN_REPOSITORY_CACHE, PINNED_PLUGINS,

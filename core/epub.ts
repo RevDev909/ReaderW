@@ -9,7 +9,6 @@ import { ChapterRow } from './novelService';
  * EPUB import/export. Import creates a local novel (pluginId 'local',
  * category 2, chapters downloaded) in the Android layout; export
  * builds an EPUB 3 from downloaded chapters. See
- * understanding/plugins-reader/epub.md.
  */
 
 function xmlText($: ReturnType<typeof load>, selector: string): string {

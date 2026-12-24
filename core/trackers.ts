@@ -3,7 +3,6 @@ import { SettingsStore } from './settings';
 /**
  * Trackers, ported from Android src/services/Trackers/* +
  * hooks/persisted/{useTracker,useTrackedNovel}.ts.
- * See understanding/platform/trackers.md.
  *
  * Persistence is identical to Android so backups round-trip:
  *  - TRACKERS: { AniList: {name, auth}, MyAnimeList: {...}, ... }

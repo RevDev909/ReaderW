@@ -12,10 +12,9 @@ import { FilterTypes, NovelStatus, Plugin, PluginError } from './pluginTypes';
  * Plugin runtime — same execution model as Android
  * (src/plugins/pluginManager.ts): bundle code is evaluated with a fake
  * CommonJS `require` allow-list and `exports.default` is the plugin.
- * See understanding/plugins-reader/plugin-execution-host-apis.md.
  *
  * SECURITY: installing a plugin is arbitrary code execution, exactly as
- * on Android. Plugins run in the Electron main process for milestone 1;
+ * on Android. Plugins run in the Electron main process ;
  * the install UX must make the trust decision explicit. Moving plugins
  * to a utility process is planned hardening.
  */

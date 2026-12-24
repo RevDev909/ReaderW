@@ -3,7 +3,6 @@
  * src/database/queryStrings/triggers.ts at commit bbddf06a, MIT licensed)
  * so databases and backups are interchangeable. No foreign keys, by design;
  * identity is Novel(path, pluginId) and Chapter(novelId, path).
- * See understanding/data/database-schema.md.
  */
 export const SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS Category (

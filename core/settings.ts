@@ -4,7 +4,6 @@ import * as path from 'path';
 /**
  * Synchronous key-value settings store replacing MMKV, keeping the exact
  * Android key names and defaults (see
- * understanding/data/persisted-settings-mmkv.md). Persisted as JSON in
  * <dataDir>/settings.json. Secrets must NOT go here — Windows Credential
  * Manager / DPAPI is the planned home for those.
  */

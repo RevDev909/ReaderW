@@ -18,7 +18,6 @@ import { SettingsStore } from './settings';
  * images saved as <i>.b64.png beside index.html, isDownloaded flag.
  * Library update: <=3 sources in parallel, serial per source, 1s
  * pacing, new chapter = unseen (novelId, path) with updatedTime set.
- * See understanding/plugins-reader/downloads.md + library-updates.md.
  */
 
 export interface DownloadTaskState {

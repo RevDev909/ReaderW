@@ -9,7 +9,6 @@ import { SecretStore } from './secrets';
  *  - src/api/s3/{index,signer,xml,types}.ts + hooks/persisted/useS3Backup.ts
  *  - src/api/webdav/{index,types}.ts + hooks/persisted/useWebDavBackup.ts
  *  - src/api/drive/{index,request,types}.ts + services/backup/drive
- * See understanding/data/cloud-sync.md.
  *
  * S3/WebDAV transport the single-archive backup (core/backup.ts) with
  * create-only uploads. Drive stores the same backup as a folder of

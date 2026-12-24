@@ -5,7 +5,6 @@ import { Icon } from './icons';
  * Reader screen — scroll mode with Android reader settings contract
  * (CHAPTER_READER_SETTINGS / CHAPTER_GENERAL_SETTINGS), integer
  * progress %, >=97% marks read, in-chapter search, TTS via Windows
- * voices. See understanding/plugins-reader/reader-engine.md and
  * reader-settings-custom-css-js.md.
  */
 

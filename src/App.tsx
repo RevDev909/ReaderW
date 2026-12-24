@@ -19,7 +19,6 @@ import { Icon, IconName } from './icons';
 /**
  * App shell — Android bottom tabs (Library / Updates / History / Browse /
  * More) become a desktop navigation rail. See
- * understanding/ui/navigation.md.
  */
 type Tab = 'library' | 'updates' | 'history' | 'browse' | 'more';
 

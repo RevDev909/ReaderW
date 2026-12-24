@@ -7,7 +7,6 @@ import { LnReaderDb, NovelRow } from './db';
  * [1, 28]; weekday patterns when 2-3 weekdays cover >= 80% of
  * releases; fetchInterval > 0 predicted, < 0 user-pinned days,
  * 0 = not computed; nextUpdate = local-day ISO of next check.
- * See understanding/plugins-reader/library-updates.md.
  */
 
 const DAY_MS = 86_400_000;

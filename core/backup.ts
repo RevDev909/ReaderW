@@ -7,7 +7,6 @@ import { SettingsStore } from './settings';
 
 /**
  * Backup format v2, identical to Android (see
- * understanding/data/backup-restore.md): Version.json manifest,
  * NovelAndChapters/<id>.json, Covers/<id>, Category.json,
  * Setting.json (exclusions applied), Plugins.json, nested
  * plugins.zip / novel-files.zip. Restore is a merge with id
